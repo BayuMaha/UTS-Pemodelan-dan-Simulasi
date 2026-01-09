@@ -1,0 +1,27 @@
+from scipy.optimize import linprog
+
+# Koefisien fungsi objektif (Biaya)
+# Z = 10000x + 8000y
+c = [10000, 8000]
+
+# Koefisien kendala pertidaksamaan (karena linprog menggunakan <=,
+# maka nilai >= diubah dengan mengalikan -1)
+# -3x - 2y <= -18
+# -2x - 4y <= -24
+A = [[-3, -2], [-2, -4]]
+b = [-18, -24]
+
+# Batasan variabel (x >= 0, y >= 0)
+x_bounds = (0, None)
+y_bounds = (0, None)
+
+# Eksekusi optimasi
+res = linprog(c, A_ub=A, b_ub=b, bounds=[x_bounds, y_bounds], method='highs')
+
+if res.success:
+    print(f"Hasil Optimasi:")
+    print(f"Jumlah Bahan Pakan A (x): {res.x[0]:.2f} kg")
+    print(f"Jumlah Bahan Pakan B (y): {res.x[1]:.2f} kg")
+    print(f"Total Biaya Minimal: Rp {res.fun:,.0f}")
+else:
+    print("Solusi tidak ditemukan.")
